@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Modifier Versement{% endblock %}
+{% block content %}
+<h2>Modifier Versement</h2>
+<form method="POST" class="d-flex flex-column">
+    {% csrf_token %}
+    <label>Num Cheque</label>
+    <input type="text" name="num_cheque" value="{{v.num_cheque}}" required>
+
+    <label>Client</label>
+    <select name="client" required>
+        {% for c in clients %}
+        <option value="{{c.num_compte}}" {% if v.client_id == c.num_compte %} selected {% endif %}>
+            {{c.nom_client}}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Montant</label>
+    <input type="number" name="montant" value="{{v.montant}}" step="0.01" required>
+
+    <button type="submit">Modifier</button>
+</form>
+{% endblock %}

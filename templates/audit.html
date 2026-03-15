@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Audit des Versements{% endblock %}
+{% block content %}
+<h2>Audit des Versements</h2>
+
+<table class="table table-hover">
+<tr>
+    <th>Action</th>
+    <th>Date</th>
+    <th>Client</th>
+    <th>Ancien</th>
+    <th>Nouveau</th>
+    <th>User</th>
+</tr>
+{% for a in audits %}
+<tr>
+    <td>{{a.type_action}}</td>
+    <td>{{a.date_operation}}</td>
+    <td>{{a.nom_client}}</td>
+    <td>{{a.montant_ancien}}</td>
+    <td>{{a.montant_nouv}}</td>
+    <td>{{a.utilisateur}}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+<h3>Statistiques</h3>
+<div class="stats">
+{% for s in stats %}
+<p>{{s.type_action}} : {{s.total}}</p>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+from django.contrib import admin
+from .models import Client
+
+class ClientAdmin(admin.ModelAdmin):
+    readonly_fields = ("num_compte",)
+
+admin.site.register(Client, ClientAdmin)

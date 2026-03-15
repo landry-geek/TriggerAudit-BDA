@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Gestion des Versements{% endblock %}
+{% block content %}
+<h2>Gestion des Versements</h2>
+
+{% if messages %}
+<div class="modal fade" id="messageModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Notification</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    var modal = new bootstrap.Modal(document.getElementById('messageModal'));
+    modal.show();
+});
+</script>
+{% endif %}
+
+<form method="POST" action="/versements/add/" class="d-flex flex-column">
+    {% csrf_token %}
+    <label>Num Cheque</label>
+    <input type="text" name="num_cheque" required>
+    
+    <label>Client</label>
+    <select name="client" required>
+        {% for c in clients %}
+        <option value="{{c.num_compte}}">{{c.nom_client}}</option>
+        {% endfor %}
+    </select>
+
+    <label>Montant</label>
+    <input type="number" name="montant" step="0.01" required>
+
+    <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table class="table table-hover">
+<tr>
+    <th>ID</th>
+    <th>Cheque</th>
+    <th>Client</th>
+    <th>Montant</th>
+    <th>Solde après</th>
+    <th>Action</th>
+</tr>
+{% for v in versements %}
+<tr>
+    <td>{{v.num_versement}}</td>
+    <td>{{v.num_cheque}}</td>
+    <td>{{v.nom_client}}</td>
+    <td>{{v.montant}}</td>
+    <td>{{v.solde_apres}}</td>
+    <td class="action-links">
+        <a href="/versements/update/{{v.num_versement}}">Modifier</a> |
+        <a href="/versements/delete/{{v.num_versement}}">Supprimer</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
